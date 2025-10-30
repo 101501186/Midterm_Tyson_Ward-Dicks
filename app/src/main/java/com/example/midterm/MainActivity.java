@@ -16,34 +16,41 @@ import java.util.ArrayList;
 public class MainActivity extends AppCompatActivity {
 
     EditText numberInput;
-    Button generateButton, historyButton;
+    Button generateButton, historyButton, clearAllButton;
     ListView listView;
     ArrayAdapter<String> adapter;
     ArrayList<String> multiplicationList = new ArrayList<>();
-    
+
+
     public static ArrayList<Integer> generatedNumbers = new ArrayList<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        //views
         numberInput = findViewById(R.id.numberInput);
         generateButton = findViewById(R.id.generateButton);
         historyButton = findViewById(R.id.historyButton);
+        clearAllButton = findViewById(R.id.clearAllButton);
         listView = findViewById(R.id.listView);
 
         adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, multiplicationList);
         listView.setAdapter(adapter);
 
         generateButton.setOnClickListener(v -> generateTable());
+
+
         historyButton.setOnClickListener(v -> {
             Intent intent = new Intent(MainActivity.this, HistoryActivity.class);
             startActivity(intent);
         });
 
-        //delete item on click
+        // Bonus -- delete a row
         listView.setOnItemClickListener((parent, view, position, id) -> {
+
             String item = multiplicationList.get(position);
             new AlertDialog.Builder(MainActivity.this)
                     .setTitle("Delete Row")
@@ -56,7 +63,28 @@ public class MainActivity extends AppCompatActivity {
                     .setNegativeButton("No", null)
                     .show();
         });
+
+        //Clear all of the rows
+        clearAllButton.setOnClickListener(v -> {
+
+            if (multiplicationList.isEmpty()) {
+                Toast.makeText(MainActivity.this, "Nothing to clear", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            new AlertDialog.Builder(MainActivity.this)
+                    .setTitle("Clear All")
+                    .setMessage("Are you sure you want to clear all rows?")
+                    .setPositiveButton("Yes", (dialog, which) -> {
+                        multiplicationList.clear();
+                        adapter.notifyDataSetChanged();
+                        Toast.makeText(MainActivity.this, "All rows cleared", Toast.LENGTH_SHORT).show();
+                    })
+                    .setNegativeButton("No", null)
+                    .show();
+        });
     }
+
 
     private void generateTable() {
         String input = numberInput.getText().toString().trim();
