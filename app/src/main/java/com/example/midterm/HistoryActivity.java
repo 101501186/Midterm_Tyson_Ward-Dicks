@@ -1,24 +1,44 @@
+// Tyson Ward-Dicks
+// 101501186
+// Midterm
+
 package com.example.midterm;
 
-import android.os.Bundle;
 
-import androidx.activity.EdgeToEdge;
+import android.os.Bundle;
+import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.ListView;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
+
+import java.util.ArrayList;
 
 public class HistoryActivity extends AppCompatActivity {
+
+    Button backButton;
+    ListView historyListView;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_history);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
+
+
+        //views
+        backButton = findViewById(R.id.backButton);
+        historyListView = findViewById(R.id.historyListView);
+
+        //Back button
+        backButton.setOnClickListener(v -> finish());
+
+
+        //populate the ListView with previously generated numbers
+        ArrayList<Integer> generatedNumbers = MainActivity.generatedNumbers;
+        ArrayAdapter<Integer> adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, generatedNumbers);
+        historyListView.setAdapter(adapter);
+
+
+
     }
 }
